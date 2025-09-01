@@ -634,6 +634,7 @@ export default function ManageRoutes() {
       }
       setRoutes(Array.isArray(data.items) ? data.items : []);
       setError("");
+      
     } catch (err) {
       console.error(err);
       setError("Failed to load routes.");
@@ -702,7 +703,7 @@ export default function ManageRoutes() {
   };
 
   const userRole = currentUser?.role?.trim();
-  console.log("DEBUG: userRole =", userRole, "| Length =", userRole?.length);
+  //console.log("DEBUG: userRole =", userRole, "| Length =", userRole?.length);
   const busId = currentUser?.busId;
 
   const displayList = searchResult ? [searchResult] : (Array.isArray(routes) ? routes : []);

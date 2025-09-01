@@ -59,10 +59,23 @@ export const searchRoutes = async (origin, destination, travelDate) => {
   return response.data;
 };
 
-export const getAllRoutes = async () => {
-  const response = await axios.get("/Route", { headers: getAuthHeaders() });
-  return response.data;
+// export const getAllRoutes = async () => {
+//   const response = await axios.get("/Route", { headers: getAuthHeaders() });
+//   return response.data;
+// };
+
+export const getAllRoutes = async (pagination) => {
+  const response = await axios.get("/Route", {
+    headers: getAuthHeaders(),
+    params: pagination, // PageNumber & PageSize
+  });
+  return response.data; // response.data has items, totalCount etc.
 };
+
+
+
+
+
 
 export const getRouteById = async (id) => {
   const response = await axios.get(`/Route/${id}`, { headers: getAuthHeaders() });

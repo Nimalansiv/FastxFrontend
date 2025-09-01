@@ -1,12 +1,21 @@
 import axios from "./axiosInstance";
 
+// export const getAllRefunds = async (pageNumber = 1, pageSize = 10) => {
+//   const response = await axios.get("/Refund", {
+//     params: { pageNumber, pageSize }
+//   });
+//   return response.data;
+// };
+
 export const getAllRefunds = async (pageNumber = 1, pageSize = 10) => {
   const response = await axios.get("/Refund", {
-    params: { pageNumber, pageSize }
+    params: {
+      "pagenation.PageNumber": pageNumber,
+      "pagenation.PageSize": pageSize,
+    },
   });
   return response.data;
 };
-
 
 export const getRefundByBookingId = async (bookingId) => {
   const response = await axios.get(`/Refund/GetRefundBybookingId/${bookingId}`);

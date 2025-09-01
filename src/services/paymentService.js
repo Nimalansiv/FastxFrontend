@@ -10,6 +10,7 @@ export const getAllPayments = async () => {
   return response.data;
 };
 
+
 export const getPaymentByBookingId = async (bookingId) => {
   const response = await axios.get(`/Payment/GetPaymentByBookingId/${bookingId}`);
 

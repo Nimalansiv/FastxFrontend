@@ -1,9 +1,15 @@
 import axios from "./axiosInstance";
 
-export const getAllBuses = async () => {
-  const response = await axios.get("/Bus");
+// export const getAllBuses = async () => {
+//   const response = await axios.get("/Bus");
+//   return response.data;
+// };
+
+export const getAllBuses = async (pagination) => {
+  const response = await axios.get("/Bus", { params: pagination });
   return response.data;
 };
+
 
 export const getBusById = async (id) => {
   const response = await axios.get(`/Bus/${id}`);
