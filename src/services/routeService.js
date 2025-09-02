@@ -64,30 +64,30 @@ export const searchRoutes = async (origin, destination, travelDate) => {
 //   return response.data;
 // };
 
-// export const getAllRoutes = async (pagination) => {
-//   const response = await axios.get("/Route", {
-//     headers: getAuthHeaders(),
-//     params: pagination, // PageNumber & PageSize
-//   });
-//   return response.data; // response.data has items, totalCount etc.
-// };
-
-const API_URL = "http://localhost:5092/api/Route"; 
-
-export const getAllRoutes = async (pagenation) => {
-  try {
-    const response = await axios.get(`${API_URL}`, {
-      params: {
-        'pagenation.PageNumber': pagenation.PageNumber,
-        'pagenation.PageSize': pagenation.PageSize,
-      }
-    });
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching routes:", error);
-    throw error;
-  }
+export const getAllRoutes = async (pagination) => {
+  const response = await axios.get("/Route", {
+    headers: getAuthHeaders(),
+    params: pagination, 
+  });
+  return response.data; 
 };
+
+// const API_URL = "http://localhost:5092/api/Route"; 
+
+// export const getAllRoutes = async (pagenation) => {
+//   try {
+//     const response = await axios.get(`${API_URL}`, {
+//       params: {
+//         'pagenation.PageNumber': pagenation.PageNumber,
+//         'pagenation.PageSize': pagenation.PageSize,
+//       }
+//     });
+//     return response.data;
+//   } catch (error) {
+//     console.error("Error fetching routes:", error);
+//     throw error;
+//   }
+// };
 
 
 
