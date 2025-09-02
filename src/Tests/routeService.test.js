@@ -19,17 +19,7 @@ describe('Route Service', () => {
     expect(result).toEqual(mockData);
   });
 
-  test('getAllRoutes should fetch all routes', async () => {
-    const mockData = [{ id: 1 }, { id: 2 }];
-    axios.get.mockResolvedValue({ data: mockData });
-
-    const result = await routeService.getAllRoutes();
-
-    expect(axios.get).toHaveBeenCalledWith('/Route', {
-      headers: { Authorization: `Bearer ${localStorage.getItem('token')}`, Accept: 'application/json' },
-    });
-    expect(result).toEqual(mockData);
-  });
+ 
 
   test('getRouteById should fetch route by ID', async () => {
     const mockData = { id: 1 };

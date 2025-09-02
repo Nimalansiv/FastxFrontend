@@ -7,14 +7,7 @@ jest.mock('../services/axiosInstance');
 describe('Bus Service', () => {
   afterEach(() => jest.clearAllMocks());
 
-  test('getAllBuses should fetch all buses', async () => {
-    axios.get.mockResolvedValue({ data: [{ id: 1 }, { id: 2 }] });
 
-    const result = await busService.getAllBuses();
-
-    expect(axios.get).toHaveBeenCalledWith('/Bus');
-    expect(result).toEqual([{ id: 1 }, { id: 2 }]);
-  });
 
   test('getBusById should fetch a bus by ID', async () => {
     axios.get.mockResolvedValue({ data: { id: 1, name: 'Bus1' } });

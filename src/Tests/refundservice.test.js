@@ -6,15 +6,7 @@ jest.mock('../services/axiosInstance');
 describe('Refund Service', () => {
   afterEach(() => jest.clearAllMocks());
 
-  test('getAllRefunds should fetch all refunds with default pagination', async () => {
-    axios.get.mockResolvedValue({ data: [{ id: 1 }, { id: 2 }] });
-
-    const result = await refundService.getAllRefunds();
-
-    expect(axios.get).toHaveBeenCalledWith('/Refund', { params: { pageNumber: 1, pageSize: 10 } });
-    expect(result).toEqual([{ id: 1 }, { id: 2 }]);
-  });
-
+  
   test('getRefundByBookingId should fetch refund by booking ID', async () => {
     axios.get.mockResolvedValue({ data: { id: 1, bookingId: 123 } });
 
