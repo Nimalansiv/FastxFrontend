@@ -610,11 +610,11 @@ export default function ManageRoutes() {
   const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
-    // This effect runs once to load the user from local storage
+    
     const user = JSON.parse(localStorage.getItem("user"));
     setCurrentUser(user);
     
-    // This is the initial data fetch, which now depends on the user being loaded
+    
     if (user) {
         const userRole = user?.role;
         const busId = user?.busId;

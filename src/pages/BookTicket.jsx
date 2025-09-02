@@ -211,7 +211,7 @@ import React, { useState } from "react";
 import { useLocation, useParams, useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { bookTicket } from "../services/bookingService"; // API call
+import { bookTicket } from "../services/bookingService"; 
 
 export default function BookTicket() {
   const { routeId } = useParams();

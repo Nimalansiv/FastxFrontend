@@ -241,7 +241,7 @@ export default function ManagePayments() {
   const indexOfFirst = indexOfLast - recordsPerPage;
   const currentRecords = payments.slice(indexOfFirst, indexOfLast);
 
-  // Normalize data helper
+  
   const normalizePayments = (data) => {
     if (!data) return [];
     if (Array.isArray(data)) return data;
@@ -249,7 +249,7 @@ export default function ManagePayments() {
     return [];
   };
 
-  // Load all
+  
   const loadAllPayments = async () => {
     try {
       const data = await getAllPayments();
@@ -264,7 +264,7 @@ export default function ManagePayments() {
     }
   };
 
-  // Booking search
+  
   const handleSearchByBooking = async () => {
     if (!bookingId.trim()) {
       toast.warning("Please enter a Booking ID.");
@@ -284,7 +284,7 @@ export default function ManagePayments() {
     }
   };
 
-  // User search
+  
   const handleSearchByUser = async () => {
     if (!userId.trim()) {
       toast.warning("Please enter a User ID.");
@@ -304,7 +304,7 @@ export default function ManagePayments() {
     }
   };
 
-  // Reset
+  
   const handleReset = () => {
     setBookingId("");
     setUserId("");

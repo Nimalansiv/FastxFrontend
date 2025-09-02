@@ -408,7 +408,7 @@ export default function ManageRefunds() {
 
   const fetchAllRefunds = async (page) => {
     try {
-      // ✅ Pass page + pageSize correctly
+      
       const data = await getAllRefunds(page, refundsPerPage);
       setRefunds(Array.isArray(data.items) ? data.items : []);
       setTotalPages(data.totalPages);
@@ -425,7 +425,7 @@ export default function ManageRefunds() {
       const result = await getRefundByBookingId(bookingId);
       setRefunds([result]);
       setError("");
-      setTotalPages(1); // Search results = 1 page
+      setTotalPages(1); 
       setCurrentPage(1);
     } catch (err) {
       setRefunds([]);
@@ -437,11 +437,11 @@ export default function ManageRefunds() {
 
   const handleShowPending = async () => {
     try {
-      const data = await getPendingRefunds(1, refundsPerPage); // ✅ Pass params same way
+      const data = await getPendingRefunds(1, refundsPerPage); 
       setRefunds(Array.isArray(data.items) ? data.items : []);
       setTotalPages(data.totalPages);
       setError("");
-      setCurrentPage(1); // Reset to first page
+      setCurrentPage(1); 
     } catch (err) {
       console.error(err);
       setError("Error fetching pending refunds.");
@@ -456,7 +456,7 @@ export default function ManageRefunds() {
     try {
       await approveRefund(refundId);
       toast.success("Refund approved successfully.");
-      fetchAllRefunds(currentPage); // Refresh current page
+      fetchAllRefunds(currentPage);
     } catch (err) {
       console.error(err);
       toast.error("Failed to approve refund.");

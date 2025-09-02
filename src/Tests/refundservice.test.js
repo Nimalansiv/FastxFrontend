@@ -1,7 +1,6 @@
 import axios from '../services/axiosInstance';
 import * as refundService from '../services/refundService';
 
-// Mock axios
 jest.mock('../services/axiosInstance');
 
 describe('Refund Service', () => {

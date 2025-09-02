@@ -13,7 +13,7 @@ export default function MyRefund() {
       return;
     }
     try {
-      const data = await getRefundsByUser(userId); // Now correctly passing userId
+      const data = await getRefundsByUser(userId); 
       setRefunds(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error(err);

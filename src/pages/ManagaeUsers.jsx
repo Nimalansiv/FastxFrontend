@@ -221,8 +221,7 @@ export default function ManageUsers() {
   const [error, setError] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const usersPerPage = 5;
-  const [totalPages, setTotalPages] = useState(0); // Added this state variable
-
+  const [totalPages, setTotalPages] = useState(0); 
   useEffect(() => {
     loadUsers(currentPage);
   }, [currentPage]);
@@ -232,7 +231,7 @@ export default function ManageUsers() {
       const pagenation = { PageNumber: page, PageSize: usersPerPage };
       const data = await getAllUsers(pagenation);
       setUsers(Array.isArray(data.items) ? data.items : []);
-      setTotalPages(data.totalPages); // Correctly set totalPages from backend
+      setTotalPages(data.totalPages); 
       setError("");
     } catch (err) {
       console.error(err);
@@ -253,7 +252,7 @@ export default function ManageUsers() {
       const user = await getUserById(parseInt(userId));
       if (user) {
         setUsers([user]);
-        setTotalPages(1); // Reset total pages to 1 for search results
+        setTotalPages(1); 
         setCurrentPage(1);
       } else {
         setUsers([]);
@@ -270,7 +269,7 @@ export default function ManageUsers() {
 
   const handleClear = () => {
     setUserId("");
-    loadUsers(1); // Reset to the first page when clearing search
+    loadUsers(1); 
   };
 
   const handleDelete = async (id) => {
@@ -280,13 +279,13 @@ export default function ManageUsers() {
       await deleteUser(id);
       toast.success("User deleted successfully.");
       setUsers(users.filter((u) => u.userId !== id));
-      loadUsers(currentPage); // Refresh the current page of users
+      loadUsers(currentPage); 
     } catch {
       toast.error("Error deleting user.");
     }
   };
 
-  const displayedUsers = users; // With API-side pagination, this is the final list
+  const displayedUsers = users; 
 
   return (
     <div

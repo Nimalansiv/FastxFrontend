@@ -785,7 +785,7 @@ export default function ManageBuses() {
           )}
         </div>
 
-        {/* ➕ Add Bus */}
+        
         {!searchId && (
           <button
             className="btn btn-success mb-3"
@@ -795,7 +795,7 @@ export default function ManageBuses() {
           </button>
         )}
 
-        {/* 📋 Bus Table */}
+        
         <div className="table-responsive">
           <table className="table table-dark table-bordered table-striped text-center">
             <thead className="table-light text-dark">
@@ -846,7 +846,7 @@ export default function ManageBuses() {
           </table>
         </div>
 
-        {/* 📌 Pagination */}
+        
         {!searchId && totalPages > 1 && (
           <div className="d-flex justify-content-center mt-3 flex-wrap gap-1">
             <button
@@ -877,7 +877,7 @@ export default function ManageBuses() {
           </div>
         )}
 
-        {/* 🪟 Modals */}
+        
         {showAdd && (
           <AddBusModal
             show={showAdd}

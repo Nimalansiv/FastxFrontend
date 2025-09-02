@@ -1,9 +1,7 @@
-
-
 import axios from '../services/axiosInstance';
 import * as bookingService from '../services/bookingService';
 
-// Mock axios
+
 jest.mock('../services/axiosInstance');
 
 describe('Booking Service', () => {

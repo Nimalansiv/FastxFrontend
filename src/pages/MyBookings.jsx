@@ -301,7 +301,7 @@ export default function MyBookings() {
 
   const fetchMyBookings = async () => {
     try {
-      // Assuming your backend service needs the userId for this call
+      
       const userId = localStorage.getItem("userId");
       if (!userId) {
         toast.error("User ID not found. Please log in.");
@@ -333,7 +333,7 @@ export default function MyBookings() {
       try {
         await cancelBooking(id);
         toast.success("Booking cancelled successfully.");
-        fetchMyBookings(); // Reload bookings after a successful cancellation
+        fetchMyBookings(); 
       } catch (err) {
         console.error(err);
         toast.error("Failed to cancel booking.");

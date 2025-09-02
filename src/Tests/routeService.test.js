@@ -1,7 +1,6 @@
 import axios from '../services/axiosInstance';
 import * as routeService from '../services/routeService';
 
-// Mock axios
 jest.mock('../services/axiosInstance');
 
 describe('Route Service', () => {

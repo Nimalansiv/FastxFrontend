@@ -669,7 +669,7 @@ export default function ViewSeats() {
       return;
     }
 
-    // ✅ Get full seat objects for the selected ones
+    
     const selectedSeatsData = seats.filter((seat) =>
       selectedSeats.includes(seat.seatId)
     );
